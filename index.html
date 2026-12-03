@@ -106,7 +106,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media (max-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-.prod{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+.prod{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
 .prod:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(33,29,26,.45)}
 .prod[hidden]{display:none}
 .prod .art{position:relative;background:var(--stone);aspect-ratio:1/1;max-width:100%;display:grid;place-items:center;padding:18%}
@@ -261,7 +261,7 @@ footer .proto{font-size:12px;opacity:.7}
 .loc .ctas .btn.line{border-color:var(--line)}
 
 /* catálogo com fotos reais dos móveis da loja */
-.prod .gal{position:relative;aspect-ratio:1/1;background:#EEE8E0;overflow:hidden}
+.prod .gal{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;border-bottom:1px solid #EFEAE3}
 .prod .gal .open{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
 .prod .gal .open:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
 .prod .gal img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s var(--ease)}
@@ -272,14 +272,14 @@ footer .proto{font-size:12px;opacity:.7}
 .prod:hover .gal .nav,.prod .gal .nav:focus-visible{opacity:1}
 @media (hover:none){.prod .gal .nav{opacity:.95;width:32px;height:32px;font-size:20px}}
 .prod .gal .cnt{position:absolute;right:10px;top:10px;background:rgba(33,29,26,.72);color:#fff;font:600 11px var(--display);padding:4px 8px;border-radius:999px;pointer-events:none}
-.prod .gal .on{position:absolute;left:10px;bottom:10px;background:var(--dark);color:var(--on-dark);font:600 10px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:6px;pointer-events:none}
+.prod .gal .on{position:absolute;left:10px;top:10px;background:var(--dark);color:var(--on-dark);font:600 10px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:6px;pointer-events:none}
 .prod .meas{font-weight:500}
 .note-stock b{color:var(--ink)}
-@media (max-width:520px){.prod .gal .on{font-size:8.5px;letter-spacing:.08em;padding:4px 6px;left:6px;bottom:6px}.prod .gal .nav.prev{left:4px}.prod .gal .nav.next{right:4px}}
+@media (max-width:520px){.prod .gal .on{font-size:8.5px;letter-spacing:.08em;padding:4px 6px;left:6px;top:6px}.prod .gal .nav.prev{left:4px}.prod .gal .nav.next{right:4px}}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(18,15,13,.94);display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;padding:20px}
 .lb[hidden]{display:none}
 .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
-.lb img{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;object-fit:contain}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;object-fit:contain;background:#fff}
 .lb figcaption{color:#F2EEE8;font:500 15px var(--display);text-align:center}
 .lnav,.lclose{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:52px;height:52px;font:400 30px/1 var(--display);cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
 .lnav:hover,.lclose:hover{background:rgba(255,255,255,.22)}
@@ -500,7 +500,7 @@ const ART = {
 const PRODUCTS = [{"slug": "guarda-roupa-grafite","name": "Guarda-roupa 2 portas e 4 gavetas","cor": "Grafite","room": "Quarto","n": 3},{"slug": "roupeiro-madeira-clara-nicho","name": "Roupeiro 2 portas com nicho","cor": "Madeira clara","room": "Quarto","n": 3},{"slug": "comoda-4-gavetas-cores","name": "Cômoda 4 gavetas","cor": "Várias cores","room": "Quarto","n": 6},{"slug": "criado-mudo-cores","name": "Criado-mudo 2 gavetas","cor": "Várias cores","room": "Quarto","n": 6},{"slug": "roupeiro-alto-nogueira","name": "Roupeiro alto 2 portas","cor": "Nogueira","room": "Quarto","n": 2},{"slug": "roupeiro-madeira-clara","name": "Roupeiro 2 portas","cor": "Madeira clara e branco","room": "Quarto","n": 2},{"slug": "guarda-roupa-amadeirado","name": "Guarda-roupa 2 portas","cor": "Amadeirado","room": "Quarto","n": 2},{"slug": "comoda-grafite","name": "Cômoda 4 gavetas","cor": "Grafite","room": "Quarto","n": 2},{"slug": "comoda-cinza","name": "Cômoda 4 gavetas","cor": "Cinza","room": "Quarto","n": 2},{"slug": "comoda-rose","name": "Cômoda 4 gavetas","cor": "Rosé brilho","room": "Quarto","n": 2},{"slug": "comoda-marmore","name": "Cômoda 4 gavetas","cor": "Mármore","room": "Quarto","n": 1},{"slug": "comoda-branco-carvalho","name": "Cômoda 4 gavetas","cor": "Branco e carvalho","room": "Quarto","n": 1},{"slug": "gaveteiro-branco-carvalho","name": "Gaveteiro 4 gavetas","cor": "Branco e carvalho","room": "Quarto","n": 3},{"slug": "sapateira-verde","name": "Sapateira com prateleiras deslizantes","cor": "Verde","room": "Quarto","n": 2},{"slug": "balcao-3-gavetas-madeirado","name": "Balcão 3 gavetas e 2 portas","cor": "Madeirado","room": "Cozinha","n": 2},{"slug": "armario-cozinha-cristaleira","name": "Armário de cozinha com cristaleira","cor": "Amarelo e madeira","room": "Cozinha","n": 2},{"slug": "balcao-4-gavetas-branco","name": "Balcão 4 gavetas e 2 portas","cor": "Branco e carvalho","room": "Cozinha","n": 1},{"slug": "balcao-3-portas-branco","name": "Balcão 3 portas","cor": "Branco com tampo carvalho","room": "Cozinha","n": 1},{"slug": "balcao-3-portas-madeira","name": "Balcão 3 portas","cor": "Madeira clara","room": "Cozinha","n": 1},{"slug": "balcao-2-portas-2-gavetas","name": "Balcão 2 portas e 2 gavetas","cor": "Amadeirado com tampo cinza","room": "Cozinha","n": 1},{"slug": "balcao-gavetas-madeira-clara","name": "Balcão com gavetas e porta","cor": "Madeira clara","room": "Cozinha","n": 1},{"slug": "paneleiro","name": "Paneleiro com nicho","cor": "Amadeirado","room": "Cozinha","n": 1},{"slug": "aereo-2-portas","name": "Armário aéreo 2 portas","cor": "Nogueira","room": "Cozinha","n": 2},{"slug": "aereo-basculante","name": "Armário aéreo basculante","cor": "Nogueira e branco","room": "Cozinha","n": 2},{"slug": "aereo-porta-nicho","name": "Armário aéreo com porta e nicho","cor": "Nogueira e branco","room": "Cozinha","n": 2},{"slug": "armario-2-portas-2-gavetas","name": "Armário 2 portas e 2 gavetas","cor": "Madeirado escuro","room": "Armários","n": 2},{"slug": "armario-2-portas-grafite","name": "Armário 2 portas","cor": "Grafite","room": "Armários","n": 2},{"slug": "armario-2-portas-nogueira-branco","name": "Armário 2 portas","cor": "Nogueira e branco","room": "Armários","n": 2},{"slug": "armario-2-portas-nogueira-azul","name": "Armário 2 portas","cor": "Nogueira e azul","room": "Armários","n": 2},{"slug": "armario-2-portas-cinza","name": "Armário 2 portas","cor": "Cinza e madeira","room": "Armários","n": 1},{"slug": "mesa-jantar-macica","name": "Mesa de jantar com cadeiras","cor": "Madeira maciça","room": "Sala e decoração","n": 2},{"slug": "mesas-encaixaveis","name": "Conjunto de nichos encaixáveis","cor": "4 acabamentos","room": "Sala e decoração","n": 4},{"slug": "nichos-decorativos","name": "Nichos decorativos","cor": "Vários tamanhos e cores","room": "Sala e decoração","n": 2},{"slug": "estante-nichos","name": "Estante com nichos","cor": "Off-white","room": "Sala e decoração","n": 1},{"slug": "estante-canto","name": "Estante de canto","cor": "Rosé","room": "Sala e decoração","n": 1},{"slug": "prateleira-decorativa","name": "Prateleira decorativa","cor": "Amadeirado","room": "Sala e decoração","n": 1},{"slug": "nicho-madeira","name": "Nicho em madeira","cor": "Amadeirado","room": "Sala e decoração","n": 1},{"slug": "quadro-salmo-91","name": "Quadro Salmo 91","cor": "Moldura amadeirada","room": "Sala e decoração","n": 1},{"slug": "escrivaninha-branca","name": "Escrivaninha com gaveta","cor": "Branca","room": "Escritório","n": 1}];
 document.querySelectorAll("[data-art]").forEach(el=>el.innerHTML=ART[el.dataset.art]());
 const grid=document.getElementById("grid");
-const FOTOS_V="2"; // aumentar quando as fotos forem trocadas, para o navegador e a CDN buscarem as novas
+const FOTOS_V="3"; // aumentar quando as fotos forem trocadas, para o navegador e a CDN buscarem as novas
 const ph=(p,i,big)=>`img/moveis/${p.slug}-${i}${big?"":"-p"}.webp?v=${FOTOS_V}`;
 grid.innerHTML=PRODUCTS.map((p,k)=>`<article class="prod" data-room="${p.room}" data-k="${k}">
   <div class="gal" data-i="1">
