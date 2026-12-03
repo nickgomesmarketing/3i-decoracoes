@@ -9,7 +9,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<!-- 3i Decorações · versão 2: foco na loja física -->
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +94,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .flag{position:absolute;top:-12px;right:16px;background:var(--copper);color:#fff;font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
 @media (max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.showcase .tile.big .art{min-height:180px}}
 
-/* aviso de exemplo */
+/* selo */
 .ex{display:inline-block;background:var(--copper-soft);color:#8A4E1C;font:600 10px var(--display);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
 
 /* catálogo */
@@ -195,8 +194,9 @@ footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
 footer .brand b{color:var(--on-dark)}
 footer h4{margin:0 0 8px;font:600 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark)}
 footer a{color:var(--on-dark-muted)}
-footer .ers{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(242,238,232,.14);padding-top:24px}
+footer .ers{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:16px;border-top:1px solid rgba(242,238,232,.14);padding-top:24px}
 footer .ers a{color:var(--copper-hi);font-weight:600}
+@media (max-width:620px){footer .credit{padding:0 70px}}footer .credit{margin:22px 0 0;text-align:center;font-size:13px;color:var(--on-dark-muted)}footer .credit b{font-weight:700}footer .credit a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(208,138,69,.6)}footer .credit a:hover{color:var(--copper-hi)}
 footer .proto{font-size:12px;opacity:.7}
 
 /* WhatsApp fixo */
@@ -349,7 +349,6 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
           <div class="door"><span class="tag">Entre</span></div>
         </div>
         <div class="walk"></div>
-        <span class="ex">Ilustração · foto da loja em breve</span>
       </div>
     </div>
   </section>
@@ -380,7 +379,7 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
       <p class="note-stock rv"><i></i><span><b class="nMov">39</b> modelos expostos agora · toque na foto para ampliar</span></p>
       <div class="grid previa" id="grid"></div>
       <div class="vertodos rv">
-        <a class="btn dark" href="moveis.html"><span>Ver todos os <span class="nMov">39</span> móveis →</span></a>
+        <a class="btn dark" href="/moveis"><span>Ver todos os <span class="nMov">39</span> móveis →</span></a>
         <small>Quarto, cozinha, armários, sala e escritório</small>
       </div>
     </div>
@@ -473,8 +472,8 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
     </div>
     <div class="ers">
       <span>Precisa sob medida? <a href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener">Conheça a ERS Móveis Fortes</a></span>
-      
     </div>
+    <p class="credit"><b>Site desenvolvido por <a href="https://nickgomes.com" target="_blank" rel="noopener">nickgomes.com</a></b></p>
   </div>
 </footer>
 
@@ -483,7 +482,7 @@ const WHATS = "5565996828007";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Av.+Newton+Rabello+de+Castro%2C+18%2C+Pedra+90%2C+Cuiab%C3%A1+-+MT%2C+78099-000";
 const waLink = t => `https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
 
-/* ilustrações dos móveis (provisórias, até chegarem as fotos reais) */
+/* ilustrações da fachada */
 const C = {wood:"#C79D6E", woodDk:"#9E7448", white:"#F4F2EE", gray:"#9A9EA0", dark:"#2E2B28", line:"#211D1A", fabric:"#C9BFB0"};
 const ART = {
   guarda:(c=C.white,a=C.wood)=>`<svg viewBox="0 0 120 120"><rect x="14" y="10" width="92" height="100" rx="2" fill="${c}" stroke="${C.line}" stroke-width="1.5"/>${[1,2,3,4,5].map(i=>`<line x1="${14+i*92/6}" y1="10" x2="${14+i*92/6}" y2="110" stroke="${C.line}" stroke-width="1.2"/>`).join("")}<rect x="14" y="10" width="92" height="16" fill="${a}" stroke="${C.line}" stroke-width="1.2"/>${[0,1,2].map(i=>`<rect x="${14+92/6*(i*2)+92/6-3}" y="56" width="2" height="16" fill="${C.line}"/><rect x="${14+92/6*(i*2)+92/6+1}" y="56" width="2" height="16" fill="${C.line}"/>`).join("")}<rect x="18" y="110" width="6" height="4" fill="${C.line}"/><rect x="96" y="110" width="6" height="4" fill="${C.line}"/></svg>`,
@@ -501,7 +500,7 @@ document.querySelectorAll("[data-art]").forEach(el=>el.innerHTML=ART[el.dataset.
 const grid=document.getElementById("grid");
 const FOTOS_V="2"; // aumentar quando as fotos forem trocadas, para o navegador e a CDN buscarem as novas
 const ph=(p,i,big)=>`img/moveis/${p.slug}-${i}${big?"":"-p"}.webp?v=${FOTOS_V}`;
-/* na página inicial só aparece a prévia com os escolhidos; a página moveis.html mostra todos */
+/* na página inicial só aparece a prévia com os escolhidos; a página /moveis mostra todos */
 const DESTAQUES=["criado-mudo-cores","comoda-grafite","comoda-cinza","comoda-marmore","comoda-branco-carvalho","sapateira-verde"];
 const PREVIA=document.body.dataset.page!=="moveis";
 const LISTA=PREVIA?DESTAQUES.map(s=>PRODUCTS.findIndex(p=>p.slug===s)).filter(k=>k>=0):PRODUCTS.map((_,k)=>k);

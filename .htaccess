@@ -1,0 +1,22 @@
+# 3i Decorações · endereços sem ".html"
+Options -MultiViews
+RewriteEngine On
+
+
+# /index.html ou /index  ->  /
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# /pagina.html  ->  /pagina  (links antigos continuam funcionando)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# /pagina/  ->  /pagina
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/.]+)/$ /$1 [R=301,L]
+
+# /pagina  ->  entrega o arquivo pagina.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
