@@ -296,6 +296,25 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
 .lclose{position:absolute;top:16px;right:16px;font-size:20px;padding:0}
 .lb.one .lnav{visibility:hidden}
 @media (max-width:620px){.lb{grid-template-columns:minmax(0,1fr);padding:60px 10px 20px}.lnav{position:absolute;bottom:22px;width:48px;height:48px}.lprev{left:calc(50% - 60px)}.lnext{right:calc(50% - 60px)}.lb img{max-height:calc(100vh - 190px)}.lb figure{padding-bottom:70px}}
+
+/* abertura: vitrine em carrossel com fotos reais dos móveis inteiros */
+.vit{position:relative;padding:18px 26px 0}
+.vitwin{position:relative;display:block;aspect-ratio:1/1;max-width:470px;margin:0 auto}
+.vitwin figure{position:absolute;inset:0;margin:0;border-radius:22px;border:8px solid #fff;background:#F1ECE5;box-shadow:0 30px 60px -34px rgba(33,29,26,.65);overflow:hidden;transition:transform .8s var(--ease),opacity .8s var(--ease);opacity:0;transform:scale(.9)}
+.vitwin figure img{width:100%;height:100%;object-fit:contain;display:block}
+.vitwin figure.p0{opacity:1;transform:none;z-index:3}
+.vitwin figure.p1{opacity:1;transform:rotate(-6deg) translate(-24px,6px) scale(.95);z-index:2}
+.vitwin figure.p2{opacity:1;transform:rotate(7deg) translate(26px,-8px) scale(.93);z-index:1}
+.vitwin figure.out{opacity:0;transform:translateX(-60px) rotate(-10deg) scale(.96);z-index:4}
+.vitbar{position:relative;z-index:5;margin:-40px auto 0;max-width:410px;display:flex;align-items:center;gap:12px;background:var(--dark);color:var(--on-dark);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -22px rgba(0,0,0,.6)}
+.vitbar img{width:36px;height:36px;border-radius:8px;flex:none}
+.vitbar b{display:block;font:600 15px var(--display)}
+.vitbar small{display:block;color:var(--on-dark-muted);font-size:12.5px;min-height:1.4em}
+.vitbar .dots{margin-left:auto;display:flex;gap:4px;flex:none}
+.vitbar .dots button{all:unset;cursor:pointer;width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
+.vitbar .dots button[aria-current="true"]{background:var(--copper-hi);width:18px}
+.vitbar .dots button:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
+@media (max-width:520px){.vit{padding:10px 14px 0}.vitbar{margin-top:-34px}.vitbar .dots{display:none}}
 </style>
 </head>
 <body>
@@ -341,14 +360,9 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
         </div>
         <p class="alt">Prefere perguntar antes? <a href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
       </div>
-      <div class="store" role="img" aria-label="Ilustração da fachada da loja 3i Decorações, com móveis expostos na vitrine">
-        <div class="sign"><img src="img/icone-3i.png" alt="" width="38" height="38"><span><b>3i Decorações</b><small>Pronta entrega</small></span></div>
-        <div class="awning"></div>
-        <div class="facade">
-          <div class="window"><span class="lamp" style="left:30%"></span><span class="lamp" style="left:70%"></span><div class="pc" data-art="rack"></div><div class="pc" data-art="estante"></div><div class="pc" data-art="comoda"></div></div>
-          <div class="door"><span class="tag">Entre</span></div>
-        </div>
-        <div class="walk"></div>
+      <div class="vit" id="vit" aria-roledescription="carrossel" aria-label="Móveis expostos na loja">
+        <a class="vitwin" href="#na-loja" aria-label="Ver os móveis que estão na loja"></a>
+        <div class="vitbar"><img src="img/icone-3i.png" alt="" width="36" height="36"><span aria-live="polite"><b>Na vitrine hoje</b><small id="vitCap"></small></span><span class="dots" id="vitDots"></span></div>
       </div>
     </div>
   </section>
@@ -552,6 +566,33 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove("pre");io.unobserve(en.target);}}),{rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("pre");io.observe(el);}});
 }
+
+/* vitrine da abertura: troca a foto sozinha; pausa com o mouse em cima */
+(function(){
+  const V=document.getElementById("vit"); if(!V) return;
+  const SL=["comoda-marmore","guarda-roupa-grafite","criado-mudo-cores","sapateira-verde","comoda-branco-carvalho","armario-2-portas-nogueira-azul","comoda-cinza","armario-cozinha-cristaleira"]
+    .map(s=>PRODUCTS.find(p=>p.slug===s)).filter(Boolean);
+  const win=V.querySelector(".vitwin"), cap=document.getElementById("vitCap"), dots=document.getElementById("vitDots");
+  win.innerHTML=SL.map((p,i)=>`<figure><img src="img/moveis/${p.slug}-1.webp?v=${FOTOS_V}" alt="${p.name}, ${p.cor}" ${i>2?'loading="lazy"':''} decoding="async"></figure>`).join("");
+  dots.innerHTML=SL.map((p,i)=>`<button type="button" aria-label="Mostrar ${p.name}, ${p.cor}"></button>`).join("");
+  const F=[...win.children], D=[...dots.children], n=F.length; let cur=0, t=null;
+  function show(k,anim){
+    const prev=cur; cur=(k+n)%n;
+    F.forEach((f,i)=>{const r=(i-cur+n)%n; f.className=r<3?"p"+r:"";});
+    if(anim&&prev!==cur){F[prev].className="out";setTimeout(()=>{const r=(prev-cur+n)%n;F[prev].className=r<3?"p"+r:"";},800);}
+    D.forEach((d,i)=>d.setAttribute("aria-current",i===cur));
+    cap.textContent=`${SL[cur].name} · ${SL[cur].cor}`;
+  }
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play=()=>{ if(!calm){clearInterval(t);t=setInterval(()=>show(cur+1,true),3200);} };
+  const stop=()=>clearInterval(t);
+  dots.addEventListener("click",e=>{const i=D.indexOf(e.target.closest("button"));if(i>=0){show(i,true);play();}});
+  V.addEventListener("mouseenter",stop); V.addEventListener("mouseleave",play);
+  let sx=null; V.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
+  V.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){show(cur+(dx<0?1:-1),true);play();}});
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():play());
+  show(0,false); play();
+})();
 </script>
 </body>
 </html>
