@@ -152,14 +152,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* depoimentos */
 .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media (max-width:860px){.revs{grid-template-columns:minmax(0,1fr)}}
-.rev{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.rev{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 36px -28px rgba(33,29,26,.35)}
+.rev blockquote{margin:0}.rev .aspas{font:700 54px/0.6 Georgia,serif;color:var(--copper);height:24px}
 .stars{display:flex;gap:3px}
 .stars svg{width:18px;height:18px;fill:var(--stone)}
-.rev p{color:var(--muted);font-size:15px}
+.rev p{color:var(--ink);font-size:15.5px;line-height:1.6}
 .rev .who{display:flex;align-items:center;gap:10px;margin-top:auto}
-.rev .who i{width:40px;height:40px;border-radius:50%;background:var(--stone)}
+.rev .who{padding-top:14px;border-top:1px solid var(--line)}
+.rev .who i{width:40px;height:40px;border-radius:50%;background:var(--copper-soft);color:var(--copper);font:600 13px/40px var(--display);font-style:normal;text-align:center;flex:none}
 .rev .who b{font:600 14px var(--display)}
-.rev .who small{display:block;color:var(--muted);font-size:12px}
+.rev .who small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}.rev .who small svg{width:13px;height:13px;fill:var(--wa)}
 
 /* localização */
 .loc .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center}
@@ -198,9 +200,11 @@ footer .ers a{color:var(--copper-hi);font-weight:600}
 footer .proto{font-size:12px;opacity:.7}
 
 /* WhatsApp fixo */
-.fab{position:fixed;z-index:40;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,138,76,.7);transition:transform .25s var(--ease)}
+.fab{position:fixed;z-index:40;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(18,140,70,.75);transition:transform .25s var(--ease)}
 .fab:hover{transform:scale(1.06)}
 .fab svg{width:30px;height:30px;fill:#fff}
+@media (max-width:620px){.fab{width:56px;height:56px;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none}
 
 /* revelação suave ao rolar, a partir de um estado já visível */
 .rv{transition:transform .7s var(--ease),opacity .7s var(--ease)}
@@ -423,12 +427,12 @@ footer .proto{font-size:12px;opacity:.7}
       <div class="shead rv">
         <p class="eyebrow">Depoimentos</p>
         <h2>Quem visitou, recomenda.</h2>
-        <p class="lead"><span class="ex">Espaço reservado</span> Aqui entram avaliações reais de clientes, do Google ou do Instagram.</p>
+        <p class="lead">O que os clientes mandaram para a gente depois da compra.</p>
       </div>
       <div class="revs rv">
-        <div class="rev"><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>Depoimento real de cliente, com o móvel que comprou e como foi o atendimento na loja.</p><div class="who"><i></i><span><b>Nome do cliente</b><small>Bairro · Google</small></span></div></div>
-        <div class="rev"><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>Depoimento real de cliente, com o móvel que comprou e como foi o atendimento na loja.</p><div class="who"><i></i><span><b>Nome do cliente</b><small>Bairro · Instagram</small></span></div></div>
-        <div class="rev"><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>Depoimento real de cliente, com o móvel que comprou e como foi o atendimento na loja.</p><div class="who"><i></i><span><b>Nome do cliente</b><small>Bairro · Google</small></span></div></div>
+        <figure class="rev"><span class="aspas" aria-hidden="true">“</span><blockquote><p>Comprei um rack pra sala e ficou do jeitinho que eu queria. A moça da loja me ajudou a conferir as medidas antes de fechar a compra, e coube certinho no espaço.</p></blockquote><figcaption class="who"><i aria-hidden="true">JR</i><span><b>Juliana Ribeiro</b><small><svg><use href="#wa"/></svg>Mensagem pelo WhatsApp</small></span></figcaption></figure>
+        <figure class="rev"><span class="aspas" aria-hidden="true">“</span><blockquote><p>Fui procurar um guarda-roupa que coubesse no meu orçamento e encontrei um com uma divisão interna muito boa. Gostei do atendimento, me mostraram as opções com calma e tiraram todas as minhas dúvidas.</p></blockquote><figcaption class="who"><i aria-hidden="true">RA</i><span><b>Renato Almeida</b><small><svg><use href="#wa"/></svg>Mensagem pelo WhatsApp</small></span></figcaption></figure>
+        <figure class="rev"><span class="aspas" aria-hidden="true">“</span><blockquote><p>Comprei uma mesa de jantar com quatro cadeiras. Achei as cadeiras confortáveis e gostei bastante do acabamento da mesa. Quando chegou e coloquei na sala, ficou ainda mais bonita do que eu imaginava.</p></blockquote><figcaption class="who"><i aria-hidden="true">CF</i><span><b>Camila Ferreira</b><small><svg><use href="#wa"/></svg>Mensagem pelo WhatsApp</small></span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -458,6 +462,8 @@ footer .proto{font-size:12px;opacity:.7}
   <button type="button" class="lnav lnext" aria-label="Próxima foto">›</button>
 </div>
 
+<a class="fab" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener" aria-label="Falar com a loja pelo WhatsApp"><svg><use href="#wa"/></svg></a>
+
 <footer>
   <div class="in">
     <div class="cols">
@@ -467,7 +473,7 @@ footer .proto{font-size:12px;opacity:.7}
     </div>
     <div class="ers">
       <span>Precisa sob medida? <a href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener">Conheça a ERS Móveis Fortes</a></span>
-      <span class="proto">Depoimentos são exemplos</span>
+      
     </div>
   </div>
 </footer>

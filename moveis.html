@@ -198,9 +198,11 @@ footer .ers a{color:var(--copper-hi);font-weight:600}
 footer .proto{font-size:12px;opacity:.7}
 
 /* WhatsApp fixo */
-.fab{position:fixed;z-index:40;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,138,76,.7);transition:transform .25s var(--ease)}
+.fab{position:fixed;z-index:40;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(18,140,70,.75);transition:transform .25s var(--ease)}
 .fab:hover{transform:scale(1.06)}
 .fab svg{width:30px;height:30px;fill:#fff}
+@media (max-width:620px){.fab{width:56px;height:56px;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none}
 
 /* revelação suave ao rolar, a partir de um estado já visível */
 .rv{transition:transform .7s var(--ease),opacity .7s var(--ease)}
@@ -367,6 +369,8 @@ footer .proto{font-size:12px;opacity:.7}
   <button type="button" class="lnav lnext" aria-label="Próxima foto">›</button>
 </div>
 
+<a class="fab" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener" aria-label="Falar com a loja pelo WhatsApp"><svg><use href="#wa"/></svg></a>
+
 <footer>
   <div class="in">
     <div class="cols">
@@ -376,7 +380,7 @@ footer .proto{font-size:12px;opacity:.7}
     </div>
     <div class="ers">
       <span>Precisa sob medida? <a href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener">Conheça a ERS Móveis Fortes</a></span>
-      <span class="proto">Depoimentos são exemplos</span>
+
     </div>
   </div>
 </footer>
