@@ -10,14 +10,12 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css?v=1">
 <style>
 /* 3i Decorações · loja física de móveis a pronta entrega: a página convida a visitar a loja; WhatsApp como opção secundária */
 :root{
   --paper:#F7F4EF; --card:#FFFFFF; --stone:#ECE6DC; --ink:#211D1A; --muted:#6A625A; --line:#E0D8CC;
-  --copper:#A8642B; --copper-hi:#D08A45; --copper-soft:#F3E3D2; --dark:#211D1A; --on-dark:#F2EEE8; --on-dark-muted:#B5ADA4;
+  --copper:#A8642B; --copper-ink:#8C4F1C; --copper-hi:#D08A45; --copper-soft:#F3E3D2; --dark:#211D1A; --on-dark:#F2EEE8; --on-dark-muted:#B5ADA4;
   --wa:#1F8A4C;
   --display:"Montserrat", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -37,7 +35,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 h2,.h2{font-weight:600;font-size:clamp(28px,4vw,44px);line-height:1.1}
 h3{font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
-.eyebrow{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:14px}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:14px}
 .lead{color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:58ch;margin-top:14px}
 .shead{text-align:center;max-width:720px;margin:0 auto 40px}
 .shead .lead{margin-left:auto;margin-right:auto}
@@ -170,7 +168,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .info span{color:var(--muted);font-size:15px}
 .loc .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .map{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;max-width:100%;background:#E4DED3;border:1px solid var(--line)}
-.map svg,.map iframe{width:100%;height:100%;border:0;display:block}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.mapgate{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px;background:radial-gradient(circle at 50% 38%,#F3EDE4,#E4DED3)}
+.mapgate>svg{width:46px;height:46px;color:var(--copper-ink)}
+.mapgate p{margin:0}.mapgate b{display:block;font:600 18px var(--display)}.mapgate span{color:var(--muted);font-size:14.5px}
+.mapbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.mapgate small{color:var(--muted);font-size:12.5px}
+
 .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
 .pin span{background:var(--dark);color:var(--on-dark);font:600 13px var(--display);padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
 .pin i{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--copper);transform:rotate(-45deg);box-shadow:0 6px 14px -4px rgba(0,0,0,.4)}
@@ -294,6 +298,12 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
 .lclose{position:absolute;top:16px;right:16px;font-size:20px;padding:0}
 .lb.one .lnav{visibility:hidden}
 @media (max-width:620px){.lb{grid-template-columns:minmax(0,1fr);padding:60px 10px 20px}.lnav{position:absolute;bottom:22px;width:48px;height:48px}.lprev{left:calc(50% - 60px)}.lnext{right:calc(50% - 60px)}.lb img{max-height:calc(100vh - 190px)}.lb figure{padding-bottom:70px}}
+.legal{max-width:760px;margin:0 auto;padding:0 24px}
+.legal h2{font:600 22px/1.25 var(--display);margin:36px 0 10px}
+.legal p{font-size:16.5px;line-height:1.7;color:#3b3632;margin:0 0 12px}
+.legal a{color:var(--copper-ink);text-decoration:underline;text-underline-offset:3px}
+.legal .upd{margin-top:32px;font-size:14px;color:var(--muted)}
+footer .priv{text-align:center;margin:14px 0 0;font-size:13px}footer .priv a{color:var(--on-dark-muted);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body data-page="moveis">
@@ -310,16 +320,16 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
     <a class="brand" href="/" aria-label="3i Decorações, início"><img src="img/logo-3i.webp" alt="3i Decorações · Pronta entrega" width="560" height="140"></a>
     <nav aria-label="Seções"><a href="/#a-loja">A loja</a><a href="#na-loja">Na loja agora</a><a href="#visite">Visite</a><a href="/#depoimentos">Depoimentos</a><a href="/#duvidas">Dúvidas</a></nav>
     <div class="acts">
-      <a class="btn icon sm" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg><use href="#wa"/></svg></a>
-      <a class="btn copper sm" href="#" data-maps target="_blank" rel="noopener">Como chegar</a>
+      <a class="btn icon sm" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"><svg><use href="#wa"/></svg></a>
+      <a class="btn copper sm" href="#" data-maps target="_blank" rel="noopener noreferrer">Como chegar</a>
     </div>
     <button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menu" hidden>
   <a href="/#a-loja">A loja</a><a href="#na-loja">Na loja agora</a><a href="#visite">Visite</a><a href="/#depoimentos">Depoimentos</a><a href="/#duvidas">Dúvidas</a>
-  <a class="btn copper" href="#" data-maps target="_blank" rel="noopener">Como chegar</a>
-  <a class="btn line" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener" style="margin-top:12px"><svg><use href="#wa"/></svg>Falar pelo WhatsApp</a>
+  <a class="btn copper" href="#" data-maps target="_blank" rel="noopener noreferrer">Como chegar</a>
+  <a class="btn line" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener noreferrer" style="margin-top:12px"><svg><use href="#wa"/></svg>Falar pelo WhatsApp</a>
 </nav>
 
 <main>
@@ -335,7 +345,7 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
       <div class="grid" id="grid"></div>
       <div class="custom rv">
         <div><b>Precisa de algo sob medida?</b><p>Projetos planejados para o seu espaço, com a ERS Móveis Fortes.</p></div>
-        <a class="btn copper" href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener">Conhecer a ERS Móveis Fortes</a>
+        <a class="btn copper" href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener noreferrer">Conhecer a ERS Móveis Fortes</a>
       </div>
     </div>
   </section>
@@ -352,11 +362,11 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
           <div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>WhatsApp</b><span class="num">(65) 99682-8007</span></span></div>
         </div>
         <div class="ctas">
-          <a class="btn copper" href="#" data-maps target="_blank" rel="noopener">Como chegar</a>
-          <a class="btn line" href="#" data-wa="Olá! Quero visitar a loja da 3i Decorações. Qual o melhor horário?" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Perguntar pelo WhatsApp</a>
+          <a class="btn copper" href="#" data-maps target="_blank" rel="noopener noreferrer">Como chegar</a>
+          <a class="btn line" href="#" data-wa="Olá! Quero visitar a loja da 3i Decorações. Qual o melhor horário?" target="_blank" rel="noopener noreferrer"><svg><use href="#wa"/></svg>Perguntar pelo WhatsApp</a>
         </div>
       </div>
-      <div class="map rv"><iframe title="Mapa: 3i Decorações em Cuiabá" src="https://maps.google.com/maps?q=Av.+Integra%C3%A7%C3%A3o+II%2C+18%2C+Pedra+90%2C+Cuiab%C3%A1+-+MT%2C+78070-871&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="map rv" id="mapa"><div class="mapgate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><p><b>3i Decorações</b><span>Av. Integração II, 18 · Pedra 90, Cuiabá – MT</span></p><div class="mapbtns"><button type="button" class="btn copper sm" id="mapLoad" data-src="https://maps.google.com/maps?q=Av.+Integra%C3%A7%C3%A3o+II%2C+18%2C+Pedra+90%2C+Cuiab%C3%A1+-+MT%2C+78070-871&z=16&output=embed">Mostrar o mapa aqui</button><a class="btn line sm" data-maps href="#" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></div><small>O mapa do Google só é carregado quando você clicar.</small></div></div>
       </div>
     </div>
   </section>
@@ -369,19 +379,20 @@ body:has(.lb:not([hidden])) .fab,body:has(.mnav:not([hidden])) .fab{display:none
   <button type="button" class="lnav lnext" aria-label="Próxima foto">›</button>
 </div>
 
-<a class="fab" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener" aria-label="Falar com a loja pelo WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="fab" href="#" data-wa="Olá! Vim pelo site da 3i Decorações e tenho uma dúvida." target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <footer>
   <div class="in">
     <div class="cols">
       <a class="brand" href="/" aria-label="3i Decorações, início"><img src="img/logo-3i-claro.webp" alt="3i Decorações · Pronta entrega" width="560" height="140" loading="lazy"></a>
-      <div><h4>Loja</h4>Av. Integração II, 18<br>Pedra 90, Cuiabá – MT<br>Seg. a sex.: 8h–11h e 14h30–17h<br><a href="#" data-maps target="_blank" rel="noopener">Como chegar</a></div>
-      <div><h4>Contato</h4><a href="#" data-wa="Olá! Vim pelo site da 3i Decorações." target="_blank" rel="noopener">WhatsApp <span class="num">(65) 99682-8007</span></a></div>
+      <div><h4>Loja</h4>Av. Integração II, 18<br>Pedra 90, Cuiabá – MT<br>Seg. a sex.: 8h–11h e 14h30–17h<br><a href="#" data-maps target="_blank" rel="noopener noreferrer">Como chegar</a></div>
+      <div><h4>Contato</h4><a href="#" data-wa="Olá! Vim pelo site da 3i Decorações." target="_blank" rel="noopener noreferrer">WhatsApp <span class="num">(65) 99682-8007</span></a></div>
     </div>
     <div class="ers">
-      <span>Precisa sob medida? <a href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener">Conheça a ERS Móveis Fortes</a></span>
+      <span>Precisa sob medida? <a href="https://ers.moveisfortes.com.br" target="_blank" rel="noopener noreferrer">Conheça a ERS Móveis Fortes</a></span>
     </div>
-    <p class="credit"><b>Site desenvolvido por <a href="https://nickgomes.com" target="_blank" rel="noopener">nickgomes.com</a></b></p>
+    <p class="priv"><a href="/privacidade">Privacidade</a></p>
+    <p class="credit"><b>Site desenvolvido por <a href="https://nickgomes.com" target="_blank" rel="noopener noreferrer">nickgomes.com</a></b></p>
   </div>
 </footer>
 
@@ -420,7 +431,7 @@ grid.innerHTML=LISTA.map(k=>{const p=PRODUCTS[k];return `<article class="prod" d
   </div>
   <div class="body"><h3>${p.name}</h3><p class="meas">${p.cor}</p>
   <p class="price">Valor e condições na loja</p>
-  <div class="acts"><a class="btn dark sm" href="#visite">Ver na loja</a><a class="btn icon" href="${waLink(`Olá! Vi no site da 3i Decorações: ${p.name} (${p.cor}). Ainda tem na loja?`)}" target="_blank" rel="noopener" aria-label="Perguntar sobre ${p.name} pelo WhatsApp"><svg><use href="#wa"/></svg></a></div></div></article>`;}).join("");
+  <div class="acts"><a class="btn dark sm" href="#visite">Ver na loja</a><a class="btn icon" href="${waLink(`Olá! Vi no site da 3i Decorações: ${p.name} (${p.cor}). Ainda tem na loja?`)}" target="_blank" rel="noopener noreferrer" aria-label="Perguntar sobre ${p.name} pelo WhatsApp"><svg><use href="#wa"/></svg></a></div></div></article>`;}).join("");
 function galGo(g,d){const ims=g.querySelectorAll(".open img"),n=ims.length;let i=+g.dataset.i;ims[i-1].hidden=true;i=(i-1+d+n)%n+1;ims[i-1].hidden=false;g.dataset.i=i;const c=g.querySelector(".cnt");if(c)c.textContent=`${i}/${n}`;}
 grid.addEventListener("click",e=>{const g=e.target.closest(".gal");if(!g)return;
   if(e.target.closest(".prev"))return galGo(g,-1); if(e.target.closest(".next"))return galGo(g,1);
@@ -460,6 +471,11 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove("pre");io.unobserve(en.target);}}),{rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("pre");io.observe(el);}});
 }
+
+/* mapa: o Google só é carregado quando a pessoa pede (sem cookies de terceiros antes disso) */
+(function(){ const b=document.getElementById("mapLoad"); if(!b) return;
+  b.addEventListener("click",()=>{ const f=document.createElement("iframe"); f.title="Mapa: 3i Decorações em Cuiabá"; f.src=b.dataset.src; f.loading="lazy"; f.referrerPolicy="no-referrer-when-downgrade"; f.allowFullscreen=true; const m=document.getElementById("mapa"); m.innerHTML=""; m.appendChild(f); });
+})();
 </script>
 </body>
 </html>
